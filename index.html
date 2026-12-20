@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FF DIAMOND HQ — Free Fire Diamond Guide &amp; Tactical Hub</title>
+  <title>FF DIAMOND HQ — Free Fire Diamond Guide &amp; VENOMIC Profile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #080a0f;
-      --bg-2: #10141d;
       --panel: #141925;
       --panel-hover: #1b2232;
       --line: rgba(255, 174, 0, 0.24);
@@ -41,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* Tactical grid background */
     body::before {
       content: "";
       position: fixed;
@@ -204,7 +202,7 @@
     section {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 52px 18px;
+      padding: 50px 18px;
     }
 
     .section-head {
@@ -235,10 +233,10 @@
     /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 34px;
       align-items: center;
-      padding-top: 44px;
+      padding-top: 34px;
       padding-bottom: 42px;
     }
 
@@ -267,7 +265,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(3rem, 6.4vw, 5.2rem);
+      font-size: clamp(3rem, 6.2vw, 5rem);
       line-height: 0.9;
       margin-bottom: 16px;
     }
@@ -279,9 +277,7 @@
       color: transparent;
     }
 
-    .hero h1 .dia-text {
-      color: var(--diamond);
-    }
+    .hero h1 .dia-text { color: var(--diamond); }
 
     .hero p {
       color: var(--muted);
@@ -311,74 +307,158 @@
       color: var(--diamond);
     }
 
-    /* Hero Tactical Crate Card */
-    .hero-card {
-      position: relative;
+    /* Top Featured Profile Card (1000048090.jpg) */
+    .hero-profile-card {
       background:
-        radial-gradient(circle at 50% 28%, rgba(0, 229, 255, 0.22), transparent 56%),
-        linear-gradient(160deg, #1b2234, #0d1018 75%);
-      border: 1px solid rgba(0, 229, 255, 0.42);
+        radial-gradient(circle at 50% 18%, rgba(255, 190, 11, 0.16), transparent 55%),
+        radial-gradient(circle at 80% 90%, rgba(0, 229, 255, 0.16), transparent 50%),
+        linear-gradient(160deg, #1b2234, #0d1018 78%);
+      border: 1px solid rgba(255, 190, 11, 0.45);
       clip-path: var(--cut);
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      padding: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+      max-width: 410px;
+      width: 100%;
+      margin-left: auto;
     }
 
-    .hero-card-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--diamond);
+    .profile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 12px;
+    }
+
+    .profile-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
       font-weight: 700;
     }
 
-    .hero-dia-wrap {
-      width: 124px;
-      height: 124px;
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 229, 255, 0.2), transparent 70%);
-      animation: floatDia 3.2s ease-in-out infinite alternate;
+    .profile-zoom-hint {
+      font-size: 0.68rem;
+      color: var(--diamond);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
     }
 
-    @keyframes floatDia {
-      from { transform: translateY(0px); }
-      to { transform: translateY(-9px); }
+    .profile-photo-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: #0a0c12;
+      padding: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-radius: 6px;
+      min-height: 240px;
     }
 
-    .hero-card-stats {
+    .profile-photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .profile-photo-wrap.has-photo img {
+      opacity: 1;
+    }
+
+    .profile-photo-wrap.has-photo:hover img {
+      transform: scale(1.018);
+    }
+
+    .profile-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 8px;
+      color: #ffd580;
+      font-size: 0.85rem;
+      background: linear-gradient(155deg, rgba(255, 106, 0, 0.14), #0c1018);
+    }
+
+    .profile-fallback code {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px dashed rgba(255, 190, 11, 0.55);
+      padding: 5px 10px;
+      color: var(--diamond);
+      font-size: 0.82rem;
+    }
+
+    .profile-photo-wrap.has-photo .profile-fallback {
+      display: none;
+    }
+
+    .profile-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .mini-stat {
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.38);
       border: 1px solid rgba(255, 190, 11, 0.22);
-      padding: 10px 6px;
+      padding: 8px 6px;
       clip-path: var(--cut-sm);
+      text-align: center;
     }
 
     .mini-stat strong {
       display: block;
       font-family: 'Teko', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       line-height: 1;
       color: var(--amber);
     }
 
     .mini-stat small {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
+    }
+
+    .profile-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .uid-box {
+      font-size: 0.82rem;
+      color: #dbe3f2;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .uid-box strong {
+      color: var(--diamond);
+    }
+
+    #uidStatus {
+      width: 100%;
+      font-size: 0.74rem;
+      color: #4ade80;
+      min-height: 16px;
     }
 
     /* Alert Warning Banner */
@@ -630,9 +710,7 @@
       margin-top: 2px;
     }
 
-    .prog-wrap {
-      margin-top: 10px;
-    }
+    .prog-wrap { margin-top: 10px; }
 
     .prog-top {
       display: flex;
@@ -719,7 +797,12 @@
       margin-bottom: 12px;
     }
 
-    .code-row input { flex: 1; min-width: 210px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .code-row input {
+      flex: 1;
+      min-width: 210px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
 
     .code-msg {
       padding: 12px 14px;
@@ -792,12 +875,12 @@
       color: #ffd0d9;
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(4, 6, 10, 0.88);
+      background: rgba(4, 6, 10, 0.9);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -815,6 +898,23 @@
       clip-path: var(--cut);
       padding: 28px;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal.img-modal {
+      max-width: 480px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .modal.img-modal img {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
     }
 
     .modal h3 {
@@ -860,11 +960,22 @@
     footer strong { color: var(--amber); }
 
     @media (max-width: 920px) {
-      .hero, .tools-grid { grid-template-columns: 1fr; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+        gap: 24px;
+      }
+      /* Mobile par uploaded profile photo sabse upar dikhegi */
+      .hero-profile-card {
+        order: -1;
+        margin: 0 auto;
+        max-width: 420px;
+      }
+      .tools-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
-      .form-grid, .result-grid, .hero-card-stats { grid-template-columns: 1fr; }
+      .form-grid, .result-grid { grid-template-columns: 1fr; }
       .nav-links { width: 100%; justify-content: flex-start; padding-top: 4px; }
       .panel-box { padding: 20px; }
     }
@@ -872,7 +983,7 @@
 </head>
 <body>
 
-  <!-- Briefing Modal -->
+  <!-- Method Briefing Modal -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="card-top">
@@ -884,6 +995,16 @@
       <div class="modal-note" id="modalNote"></div>
       <div class="modal-actions">
         <button class="btn btn-fire btn-sm" id="closeModalBtn">Close Briefing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-label="Full Profile Screenshot">
+    <div class="modal img-modal">
+      <img id="lightboxImg" alt="Free Fire MAX Profile — VENOMIC" />
+      <div class="modal-actions" style="justify-content: center;">
+        <button class="btn btn-fire btn-sm" id="closeImgModalBtn">Close</button>
       </div>
     </div>
   </div>
@@ -910,6 +1031,7 @@
         </div>
       </a>
       <div class="nav-links">
+        <a href="#top-profile">Profile</a>
         <a href="#methods">Diamond Guide</a>
         <a href="#tools">Calculator</a>
         <a href="#redeem">Code Check</a>
@@ -921,27 +1043,27 @@
   <!-- Running Ticker -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
+      <span>◆ Featured ID: VENOMIC · Lv. 62</span>
       <span>◆ Legit Diamond Methods Only</span>
-      <span>◆ Zero Hacks · Zero Password Required</span>
-      <span>◆ Fake Generator Links Se Bachein</span>
+      <span>◆ No Hacks · No Password Needed</span>
       <span>◆ Official Redeem Guide &amp; Calculator</span>
       <span>◆ Unofficial Fan Hub</span>
+      <span>◆ Featured ID: VENOMIC · Lv. 62</span>
       <span>◆ Legit Diamond Methods Only</span>
-      <span>◆ Zero Hacks · Zero Password Required</span>
-      <span>◆ Fake Generator Links Se Bachein</span>
+      <span>◆ No Hacks · No Password Needed</span>
       <span>◆ Official Redeem Guide &amp; Calculator</span>
       <span>◆ Unofficial Fan Hub</span>
     </div>
   </div>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Hero Section with Uploaded Profile Photo at Top -->
+    <section class="hero" id="top-profile">
       <div>
         <span class="kicker"><span class="live-dot"></span> Battle-Royale Diamond Guide</span>
         <h1>
           REAL <span class="dia-text">DIAMONDS</span><br />
-          <span class="fire-text">ZERO SCAMS.</span>
+          <span class="fire-text">SMART PLAY.</span>
         </h1>
         <p>
           Free Fire mein legit tareeke se diamonds kaise milte hain — Google Opinion Rewards, official redeem codes, tournament rewards, aur smart top-up planning ek hi tactical hub mein.
@@ -952,48 +1074,48 @@
         </div>
         <div class="trust-strip">
           <span>No Login Required</span>
-          <span>Account Safe</span>
+          <span>Account Safe Guide</span>
           <span>Mobile Ready</span>
         </div>
       </div>
 
-      <div class="hero-card">
-        <span class="hero-card-tag">◆ Safe Diamond Radar ◆</span>
-        <div class="hero-dia-wrap" aria-hidden="true">
-          <svg width="92" height="92" viewBox="0 0 64 64" fill="none">
-            <path d="M16 10h32l12 16-28 30L4 26l12-16z" fill="url(#heroDia)" stroke="#b3f8ff" stroke-width="2" />
-            <path d="M4 26h56M32 56L20 26l12-16 12 16-12 30z" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" />
-            <defs>
-              <linearGradient id="heroDia" x1="4" y1="10" x2="60" y2="56">
-                <stop stop-color="#a8f9ff" />
-                <stop offset="0.5" stop-color="#00e5ff" />
-                <stop offset="1" stop-color="#0066ff" />
-              </linearGradient>
-            </defs>
-          </svg>
+      <!-- Featured Profile Card (1000048090.jpg) -->
+      <aside class="hero-profile-card" aria-label="Featured Free Fire MAX Profile">
+        <div class="profile-head">
+          <span class="profile-tag">◆ Featured Player · VENOMIC</span>
+          <span class="profile-zoom-hint">Tap to Zoom</span>
         </div>
-        <div class="big-num" style="font-size: 2.3rem; color: #fff; line-height: 1;">
-          7 LEGIT <span style="color: var(--amber);">PLAYBOOKS</span>
-        </div>
-        <p style="font-size: 0.84rem; color: var(--muted); margin-top: 6px;">
-          Is guide mein koi hack, APK mod, ya fake generator nahi hai — sirf genuine aur account-safe methods.
-        </p>
 
-        <div class="hero-card-stats">
+        <button type="button" class="profile-photo-wrap" id="profileWrap" title="Full profile dekhne ke liye tap karein">
+          <div class="profile-fallback">
+            <strong>Photo yahan show hogi</strong>
+            <span>GitHub repo ke main folder mein file upload karein:</span>
+            <code>1000048090.jpg</code>
+          </div>
+          <img src="1000048090.jpg" alt="Free Fire MAX Profile — VENOMIC (UID 1736508307)" id="topProfileImg" />
+        </button>
+
+        <div class="profile-stats">
           <div class="mini-stat">
-            <strong>0</strong>
-            <small>Passwords</small>
+            <strong>Lv. 62</strong>
+            <small>Player Level</small>
           </div>
           <div class="mini-stat">
-            <strong>100%</strong>
-            <small>Guide Only</small>
+            <strong>2,968</strong>
+            <small>Likes</small>
           </div>
           <div class="mini-stat">
-            <strong>5+</strong>
-            <small>Live Tools</small>
+            <strong>6 Yrs</strong>
+            <small>Veteran Tag</small>
           </div>
         </div>
-      </div>
+
+        <div class="profile-actions">
+          <span class="uid-box">UID: <strong id="playerUidText">1736508307</strong></span>
+          <button type="button" class="btn btn-diamond btn-sm" id="copyUidBtn">Copy UID</button>
+          <span id="uidStatus" role="status" aria-live="polite"></span>
+        </div>
+      </aside>
     </section>
 
     <!-- Methods Section -->
@@ -1008,7 +1130,7 @@
       <div class="scam-banner">
         <strong>⚠ ALERT:</strong>
         <span>
-          Koi bhi website jo <em>"99,999 free diamonds"</em> ka daawa kare, ya aapka UID + Facebook/Google password maange, woh aamtour par scam hota hai — isse account permanently ban ya hack ho sakta hai.
+          Koi bhi website jo <em>"99,999 free diamonds"</em> ka daawa kare, ya aapka UID + Facebook/Google password maange, woh aam taur par scam hota hai — isse account suspend ya hack hone ka bada risk rehta hai.
         </span>
       </div>
 
@@ -1033,7 +1155,6 @@
       </div>
 
       <div class="tools-grid">
-        <!-- Diamond Calculator -->
         <div class="panel-box">
           <h3>Diamond Goal Calculator</h3>
           <p class="panel-sub">
@@ -1096,7 +1217,6 @@
           </p>
         </div>
 
-        <!-- Daily Safe Checklist -->
         <div class="panel-box">
           <h3>Daily Safe-Diamond Checklist</h3>
           <p class="panel-sub">Progress aapke browser mein automatically save rehta hai.</p>
@@ -1151,7 +1271,7 @@
       <div class="section-head">
         <div>
           <h2>SCAM DETECTOR <span>QUIZ</span></h2>
-          <p>Pehchano kaunsa offer safe hai aur kaunsa aapka account uda sakta hai.</p>
+          <p>Pehchano kaunsa offer safe hai aur kaunsa aapka account risk mein daal sakta hai.</p>
         </div>
         <div class="btn btn-ghost btn-sm" id="quizScoreBadge" style="cursor: default;">Score: 0 / 4</div>
       </div>
@@ -1166,12 +1286,67 @@
   <footer>
     <p>
       <strong>FF DIAMOND HQ</strong> — Unofficial Fan Guide &amp; Tactical Utility Hub.
-      Yeh website Garena se affiliated ya endorsed nahi hai. Hum kabhi password, OTP, ya fake diamond hacks provide nahi karte.
+      Yeh website Garena se affiliated ya endorsed nahi hai. Hum password, OTP, ya fake diamond hacks provide nahi karte.
     </p>
     <p style="margin-top: 6px;">© 2026 FF DIAMOND HQ · Built for smart &amp; safe gamers.</p>
   </footer>
 
   <script>
+    const PLAYER_UID = "1736508307";
+
+    // Top profile image loader + lightbox + copy UID
+    const profileWrap = document.getElementById("profileWrap");
+    const topProfileImg = document.getElementById("topProfileImg");
+    const imgModal = document.getElementById("imgModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    function markProfileLoaded() {
+      profileWrap.classList.add("has-photo");
+    }
+
+    function markProfileMissing() {
+      topProfileImg.style.display = "none";
+      profileWrap.classList.remove("has-photo");
+    }
+
+    topProfileImg.addEventListener("load", markProfileLoaded);
+    topProfileImg.addEventListener("error", markProfileMissing);
+    if (topProfileImg.complete) {
+      if (topProfileImg.naturalWidth > 0) markProfileLoaded();
+      else markProfileMissing();
+    }
+
+    profileWrap.addEventListener("click", () => {
+      if (!profileWrap.classList.contains("has-photo")) return;
+      lightboxImg.src = topProfileImg.currentSrc || topProfileImg.src;
+      imgModal.classList.add("open");
+    });
+
+    document.getElementById("closeImgModalBtn").addEventListener("click", () => {
+      imgModal.classList.remove("open");
+    });
+
+    document.getElementById("copyUidBtn").addEventListener("click", async () => {
+      const status = document.getElementById("uidStatus");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(PLAYER_UID);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = PLAYER_UID;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        status.textContent = `UID ${PLAYER_UID} copied!`;
+      } catch (_) {
+        status.textContent = `Copy blocked — UID: ${PLAYER_UID}`;
+      }
+      setTimeout(() => { status.textContent = ""; }, 2600);
+    });
+
+    // Diamond methods data
     const methods = [
       {
         title: "Google Opinion Rewards",
@@ -1197,9 +1372,9 @@
         summary: "Official esports streams, milestones aur festivals par release hue codes se rewards ya vouchers milte hain.",
         steps: [
           "Sirf official Free Fire social pages aur verified esports tournament streams ko follow karein.",
-          "Jab 12 ya 16 character ka alphanumeric code release ho, use upar diye gaye format checker se verify karein.",
+          "Jab 12 ya 16 character ka alphanumeric code release ho, use neeche diye gaye format checker se verify karein.",
           "Code ko sirf official Garena Rewards Redemption website par apni linked account ID se claim karein.",
-          "Success message aane ke baad rewards aamtour par in-game mailbox mein aa jaate hain."
+          "Success message aane ke baad rewards aam taur par in-game mailbox mein aa jaate hain."
         ],
         note: "Redeem codes jaldi expire ho jaate hain aur aksar limited server/region par hi kaam karte hain. Guest account par claim issue aa sakta hai."
       },
@@ -1226,7 +1401,7 @@
         effort: "Smart Spend",
         summary: "Random small top-ups se zyada value aksar planned in-game memberships ya event bonuses mein milta hai.",
         steps: [
-          "Kisi bhi spin event se pehle upar Diamond Calculator mein total cost estimate check karein.",
+          "Kisi bhi spin event se pehle Diamond Calculator mein total cost estimate check karein.",
           "Apne store mein active membership options (Weekly / Monthly) aur direct recharge rate compare karein.",
           "Daily login rewards miss na karein warna claimed value kam ho sakti hai.",
           "Monthly fixed gaming budget set karein aur usse zyada spend avoid karein."
@@ -1242,11 +1417,11 @@
         summary: "Verified YouTube/Instagram creators kabhi-kabhi live rooms ya comments ke zariye genuine redeem drops karte hain.",
         steps: [
           "Sirf verified blue-tick ya trusted big creators ke live giveaways follow karein.",
-          "Kabhi bhi password, OTP, ya external APK install karne ki shart wale giveaway mein participate na karein.",
-          "Asli creator giveaway aamtour par sirf UID ya live custom room ID maangta hai.",
+          "Password, OTP, ya external APK install karne ki shart wale giveaway mein participate na karein.",
+          "Asli creator giveaway aam taur par sirf UID ya live custom room ID maangta hai.",
           "Fake clone accounts ke comment replies ('You won! Message WhatsApp') turant ignore karein."
         ],
-        note: "WhatsApp/Telegram number par message karke processing fee maangne wale giveaways 99% scams hote hain."
+        note: "WhatsApp/Telegram number par message karke processing fee maangne wale giveaways zyadaatar scams hote hain."
       },
       {
         title: "Official Gift Cards & Cashback",
@@ -1258,25 +1433,25 @@
         steps: [
           "Sirf official Play Store ya well-known payment apps se gift codes khareedein.",
           "Recharge karne se pehle active cashback ya discount coupon check karein.",
-          "Discounted unauthorized UID websites se bachein — chargeback par account suspend ho sakta hai.",
-          "Apna transaction receipt hamesha email mein safe rakhein."
+          "Unauthorized discounted UID websites se bachein — chargeback par account suspend ho sakta hai.",
+          "Apna transaction receipt email mein safe rakhein."
         ],
-        note: "Kisi bhi unknown reseller ko OTP ya card CVV kabhi share na karein."
+        note: "Kisi bhi unknown reseller ko OTP ya card CVV share na karein."
       },
       {
         title: "Scam Alert: Fake Diamond Generators",
         cat: "scam",
         pill: "Danger",
         pillClass: "warn",
-        effort: "Always Avoid",
+        effort: "Strictly Avoid",
         summary: "'Free 50,000 Diamond Hack', Mod APK, aur 'Human Verification' sites account ban aur phishing ka bada cause hain.",
         steps: [
-          "Koi bhi third-party site server-side diamonds free mein generate nahi kar sakti.",
+          "Third-party websites server-side diamonds free mein generate nahi kar sakti.",
           "Fake sites aapko survey apps, malware APK, ya phishing login page par bhejti hain.",
-          "UID + Password enter karte hi account ka email/recovery change ho sakta hai.",
+          "UID + Password enter karte hi account ka email/recovery badalne ka heavy risk rehta hai.",
           "Aisi kisi site par galti se login kar diya ho toh turant password badlein aur 2FA on karein."
         ],
-        note: "Account security hamesha free diamond lalach se zyada valuable hai — ek ban saari skins aur rank khatam kar deta hai."
+        note: "Account security free diamond lalach se zyada valuable hai — ek ban saari skins aur rank khatam kar sakta hai."
       }
     ];
 
@@ -1292,22 +1467,22 @@
       {
         q: "Ek YouTube comment kehta hai: 'Tum jeet gaye 10,000 Diamonds! WhatsApp par password aur ₹49 fee bhejo.'",
         answer: "scam",
-        exp: "Classic phishing scam! Real giveaway kabhi password ya registration fee nahi maangta."
+        exp: "Classic phishing scam! Real giveaway password ya registration fee nahi maangta."
       },
       {
         q: "Google Play Store par official Google Opinion Rewards survey complete karke ₹10 credit milna.",
         answer: "safe",
-        exp: "Bilkul safe! Yeh Google ka official rewards app hai jo genuine Play Balance deta hai."
+        exp: "Safe option! Yeh Google ka official rewards app hai jo genuine Play Balance deta hai."
       },
       {
-        q: "Ek website bolti hai: 'Mod APK install karo aur unlimited Free Fire diamonds pao — anti-ban guarantee!'",
+        q: "Ek website bolti hai: 'Mod APK install karo aur unlimited Free Fire diamonds pao — anti-ban claim!'",
         answer: "scam",
-        exp: "100% dangerous trap! Mod APKs se malware aur permanent ID ban ka heavy risk hota hai."
+        exp: "Bahut risky trap! Mod APKs se malware aur permanent ID ban ka heavy chance hota hai."
       },
       {
         q: "Official live esports stream mein show hua 12-character code sirf official Garena redemption website par daalna.",
         answer: "safe",
-        exp: "Safe aur legit! Bas hamesha official URL khud check karke open karein."
+        exp: "Safe aur legit! Bas official URL khud check karke open karein."
       }
     ];
 
@@ -1374,11 +1549,16 @@
     }
 
     document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
+    [modal, imgModal].forEach((m) => {
+      m.addEventListener("click", (e) => {
+        if (e.target === m) m.classList.remove("open");
+      });
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") modal.classList.remove("open");
+      if (e.key === "Escape") {
+        modal.classList.remove("open");
+        imgModal.classList.remove("open");
+      }
     });
 
     document.getElementById("filterBar").addEventListener("click", (e) => {
@@ -1435,7 +1615,7 @@
       inp.addEventListener("input", updateCalc);
     });
 
-    // Daily Rank Checklist (localStorage persisted)
+    // Daily Rank Checklist
     const STORAGE_KEY = "ffhq_checklist_v1";
     let savedDone = {};
     try {
@@ -1512,7 +1692,7 @@
         msg.textContent = `Format OK (${cleaned.length} characters: ${cleaned}). Ab isse sirf official Garena Rewards Redemption website par check karein — kahin password mat dena.`;
       } else {
         msg.className = "code-msg bad";
-        msg.textContent = `Invalid format (${cleaned.length} chars). Standard Free Fire redeem code aamtour par sirf letters/numbers (A–Z, 0–9) ke 12 ya 16 characters ka hota hai.`;
+        msg.textContent = `Invalid format (${cleaned.length} chars). Standard Free Fire redeem code aam taur par sirf letters/numbers (A–Z, 0–9) ke 12 ya 16 characters ka hota hai.`;
       }
     });
 
